@@ -50,6 +50,7 @@ body {
 .stats {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* flex: 1 means every card takes an equal share of the row. */
@@ -60,6 +61,8 @@ body {
   border-radius: 10px;
   padding: 20px;
   text-align: center;
+
+  min-width: 150px;
 }
 
 .stat-label {
@@ -125,6 +128,10 @@ body {
   margin-bottom: 12px;
 }
 
+.task-item:hover {
+  border-color: #3b6ef5;
+}
+
 .task-status {
   border-radius: 20px;
   color: #ffffff;
@@ -140,4 +147,41 @@ body {
 
 .task-status.pending {
   background-color: #e08b1a;
+}
+
+.footer {
+  display: flex;
+  /* text-align: center; */
+  justify-content: center;
+  color: grey;
+  border-top: 1px solid grey;
+  padding: 10px;
+}
+
+/* ---------- Small screens ---------- */
+
+/* On a narrow screen there is no room for three cards in one row,
+   so we turn the row into a column. */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .task-item {
+    flex-direction: column;
+  }
 }
